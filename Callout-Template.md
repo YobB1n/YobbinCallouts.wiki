@@ -1,6 +1,7 @@
 **Here's how a typical YobbinCallout is set up:**
 
 `
+//A Yobbin Callout
 namespace YobbinCallouts.Callouts
 {
     [CalloutInfo("A Yobbin Callout", CalloutProbability.High)]
