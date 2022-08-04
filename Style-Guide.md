@@ -43,9 +43,37 @@ Please refer to the [Callout Template.](https://github.com/YobB1n/YobbinCallouts
 
 ### Color Conventions
 Colors should be assigned via the following conventions:
-* **Red - **active suspects or emergencies.
-* **Blue -**victims, witnesses, bystanders, civillians.
-* **Yellow -**general locations (i.e. search areas)
-* **Orange -**search locations for suspects, evidence, or other "red" items
-* **Green -**the player
-* **Purple -**any other special items of interest/objects, not covered above.
+* Red - active suspects or emergencies.
+* Blue -victims, witnesses, bystanders, civillians.
+* Yellow -general locations (i.e. search areas).
+* Orange -search locations for suspects, evidence, or other "red" items.
+* Green - the player.
+* Purple - any other special items of interest/objects, not covered above.
+
+### Help Messages
+Messages meant to guide the player (assuming they've never used the callouts) are encouraged. Please use the color conventions.
+Additionally, optional messages, for example help messages that may be obvious to someone who has been playing lspdfr for a while, should be indicated using the `Config.DisplayHelp` parameter in the Config File.
+
+For example, `if(Config.DisplayHelp) Game.DisplayHelp("A Help Message");` would display the help message if `Config.DisplayHelp` is set to `true` by the user. Advanced users and streamers will often disable this.
+
+### Key Bindings
+If displaying a help messaage with a key binding, please highlight the key in Yellow.
+Additionally, please make these keys dynamic by using the parameters in the `Config.cs` file. Such keys include:
+* `Config.MainInteractionKey` - Main Interaction Key for advancing dialogue, interacting with stuff
+* `Config.CalloutEndKey` - to end the callout.
+* `Config.Key1` & `Config.Key2` - keys for decisions - options 1 & 2 respectively.
+
+### Subtitles
+All subtitles should follow the color conventions.
+The person speaking (including the player) should also be displayed as shown below.
+In general, the `duration` parameter is optional, I recommend keeping it as default unless you find there is a more appropriate duration for the situation.
+Example: `Game.DisplaySubtitle("~r~Suspect:~w~ <text>");`
+
+### Dialogue
+Dialogue can be easily played using the `CallHandler.Dialgoue` helper function. This will play dialogue in a `list<string>` format, advancing when the user presses the `Config.MainInteractionKey`.
+Please store the dialogue in individual lists for each conversation, at the start of the plugin where local variables are declared. Example:
+`private readonly List<string> ExampleDialogue = new List<string>()
+        {
+         "~b~Victim:~w~ Hey Officer, Over Here!!",
+         "~g~You:~w~ What's going on? Are you okay?",
+        };`
