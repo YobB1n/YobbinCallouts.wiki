@@ -12,3 +12,7 @@ Example: `HospitalEmergency`
 * The description of the Callout (as it appears in the INI File) should be the same as the name in the CalloutInfo attribute.
 * All callouts should be set to `true` by default.
 Example: `public static readonly bool HospitalEmergency = INIFile.ReadBoolean("Callouts", "Hospital Emergency", true);`
+
+### Registering Callouts in the EntryPoint Class
+* In `Main.cs`, Callouts should be registered by LSPDFR in the `RegisterCallouts()` method.
+Example: `if (Config.HospitalEmergency || !Config.INIFile.Exists()) Functions.RegisterCallout(typeof(Callouts.HospitalEmergency));`
