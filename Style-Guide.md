@@ -70,8 +70,11 @@ In general, the `duration` parameter is optional, I recommend keeping it as defa
 Example: `Game.DisplaySubtitle("~r~Suspect:~w~ <text>");`
 
 ### Dialogue
-Dialogue can be easily played using the `CallHandler.Dialgoue` helper function. This will play dialogue in a `list<string>` format, advancing when the user presses the `Config.MainInteractionKey`.
-Please store the dialogue in individual lists for each conversation, at the start of the plugin where local variables are declared. Example:
+Dialogue can be easily played using the `CallHandler.Dialgoue` helper function. This will play dialogue in a `list<string>` format, advancing when the user presses the `Config.MainInteractionKey`. The ped speaking (unless it is the player) should be specified and will assume a speaking animation unless otherwise specified.
+Example:
+`CallHandler.Dialogue(ExampleDialogue, Victim)`
+Please store the dialogue in individual lists for each conversation, at the start of the plugin where local variables are declared.
+Example:
 `private readonly List<string> ExampleDialogue = new List<string>()
         {
          "~b~Victim:~w~ Hey Officer, Over Here!!",
