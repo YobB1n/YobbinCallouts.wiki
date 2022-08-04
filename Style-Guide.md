@@ -40,3 +40,12 @@ Example: `if (Config.HospitalEmergency || !Config.INIFile.Exists()) Functions.Re
 
 ### Creating Callouts
 Please refer to the [Callout Template.](https://github.com/YobB1n/YobbinCallouts/wiki/Callout-Template)
+
+### Color Conventions
+Colors should be assigned via the following conventions:
+* **Red - **active suspects or emergencies.
+* **Blue -**victims, witnesses, bystanders, civillians.
+* **Yellow -**general locations (i.e. search areas)
+* **Orange -**search locations for suspects, evidence, or other "red" items
+* **Green -**the player
+* **Purple -**any other special items of interest/objects, not covered above.
